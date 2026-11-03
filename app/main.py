@@ -36,29 +36,42 @@ app = FastAPI(
     title=settings.app_name,
     description=(
         "Backend API for the Al Qasr e-commerce store, selling perfumes and aatr. "
-        "Provides admin endpoints for managing categories and their products."
+        "Provides public storefront endpoints for browsing products and "
+        "categories, plus admin endpoints for managing the catalogue."
     ),
     version=settings.app_version,
     openapi_tags=[
         {
-            "name": "Product",
-            "description": "Create and manage products with variants and images.",
+            "name": "Storefront - Product",
+            "description": "Public endpoints for browsing active products.",
         },
         {
-            "name": "Health",
-            "description": "Liveness and readiness probes for the service.",
+            "name": "Storefront - Category",
+            "description": "Public endpoints for browsing categories.",
+        },
+        {
+            "name": "Auth",
+            "description": "Admin authentication and current-user lookup.",
         },
         {
             "name": "Category",
             "description": "Create, list, update and delete product categories.",
         },
         {
+            "name": "Product",
+            "description": "Create and manage products with variants and images.",
+        },
+        {
             "name": "Image",
             "description": "Upload images to the ImageKit-backed image pool.",
         },
         {
-            "name": "Product",
-            "description": "Create and manage products with variants and images.",
+            "name": "Stats",
+            "description": "Dashboard statistics for the admin panel.",
+        },
+        {
+            "name": "Health",
+            "description": "Liveness and readiness probes for the service.",
         },
     ],
 )

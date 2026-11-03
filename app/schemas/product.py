@@ -220,9 +220,9 @@ class ProductListItemClientResponse(BaseModel):
     category: str
     ingredients: str
     slug: str
-    min_price: int
-    max_price: int
-    compare_price: int
+    min_price: float
+    max_price: float
+    compare_price: float
     total_stock: int
     image_url: str
     image_id: int

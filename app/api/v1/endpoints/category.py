@@ -11,16 +11,19 @@ from app.services.category import (
 )
 from app.utils.constants import HTTP_STATUS_CODES
 
-router = APIRouter(tags=["Category"])
+router = APIRouter(tags=["Storefront - Category"])
 
 
 @router.get(
     "/",
     status_code=HTTP_STATUS_CODES.SUCCESS.value,
     response_model=ApiResponse[list[CategoryResponseWithProductCnt]],
-    summary="List categories",
-    description=("Returns a list of categories with product counts also."),
-    response_description="A page of categories.",
+    summary="List storefront categories",
+    description=(
+        "Returns all categories with the number of active products they contain."
+    ),
+    response_description="A list of storefront categories with product counts.",
+    operation_id="list_storefront_categories",
 )
 async def get_categories_controller(
     session: AsyncSession = Depends(get_db),

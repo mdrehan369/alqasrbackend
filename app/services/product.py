@@ -35,6 +35,7 @@ from app.repo.product import (
     get_product_variants_by_product_repo,
     get_products_for_client_repo,
     get_products_repo,
+    get_recommended_products_repo,
 )
 from app.schemas.product import (
     CreateProductRequest,
@@ -481,26 +482,21 @@ async def get_product_by_slug_service(session: AsyncSession, slug: str):
 
 async def get_active_product_service(session: AsyncSession, product_id: int):
     product = await get_full_product_by_id_repo(session, product_id)
-    if product is None:
+    if product is None or not product.is_active:
         raise ResourceNotFoundError("Product not found")
-
-    if product.is_active == False:
-        raise BadRequestError("This product is not active!")
 
     return product
 
 
 async def get_active_product_by_slug_service(session: AsyncSession, slug: str):
     product = await get_full_product_by_slug_repo(session, slug)
-    if product is None:
+    if product is None or not product.is_active:
         raise ResourceNotFoundError("Product not found")
-
-    if product.is_active == False:
-        raise BadRequestError("This product is not active!")
 
     return product
 
 
+# TODO: Implement more robust and attribute matching recommendation system
 async def get_products_for_client_service(
     session: AsyncSession,
     page: int,
@@ -508,3 +504,23 @@ async def get_products_for_client_service(
     product_filters: ProductsListFiltersClient,
 ):
     return await get_products_for_client_repo(session, page, limit, product_filters)
+
+
+async def get_recommended_products_service(
+    session: AsyncSession, product_id: int, variant_id: int
+):
+    product = await get_product_by_id_repo(session, product_id)
+    if product is None:
+        raise ResourceNotFoundError("Product not found")
+
+    variant = await get_product_variant_by_id_and_product_repo(
+        session, variant_id, product_id
+    )
+    if variant is None:
+        raise ResourceNotFoundError("Product variant not found")
+
+    recommended_products = await get_recommended_products_repo(
+        session, product, variant
+    )
+
+    return recommended_products

@@ -1,4 +1,4 @@
-from sqlalchemy import func, select
+from sqlalchemy import and_, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db.models.product import Category, Product
@@ -82,7 +82,13 @@ async def get_all_categories_repo(session: AsyncSession, search: str | None):
 async def get_all_categories_with_product_cnt_repo(session: AsyncSession):
     stmt = (
         select(Category, func.count(Product.id).label("product_count"))
-        .outerjoin(Product, Product.category_id == Category.id)
+        .outerjoin(
+            Product,
+            and_(
+                Product.category_id == Category.id,
+                Product.is_active.is_(True),
+            ),
+        )
         .group_by(Category.id)
         .order_by(Category.id)
     )
