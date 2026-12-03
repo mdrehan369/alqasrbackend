@@ -25,6 +25,7 @@ from app.utils.constants import TABLE_NAMES
 class SizeUnit(str, Enum):
     CM = "cm"
     INCH = "inch"
+    ML = "ml"
 
 
 class ProductType(str, Enum):
