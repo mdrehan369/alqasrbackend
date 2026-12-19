@@ -44,7 +44,7 @@ class CreateProductVariantRequest(BaseModel):
 
 class ProductImageInput(BaseModel):
     image_id: int = Field(gt=0, description="Id of a previously uploaded image.")
-    is_primary: bool = Field(
+    is_primary: bool | None = Field(
         default=False, description="Whether this is the product's cover image."
     )
     display_order: int | None = Field(

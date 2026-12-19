@@ -57,6 +57,10 @@ async def create_product_service(session: AsyncSession, payload: CreateProductRe
     if await get_category_by_id_repo(session, payload.category_id) is None:
         raise ResourceNotFoundError("Category not found")
 
+    for item in payload.images:
+        if item.is_primary == None:
+            item.is_primary = False
+
     if not any(item.is_primary for item in payload.images):
         payload.images[0].is_primary = True
 
